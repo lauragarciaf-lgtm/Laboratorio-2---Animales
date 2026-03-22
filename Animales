@@ -1,0 +1,75 @@
+# Ejercicio: Pila de animales
+
+
+class PilaAnimales:
+    def __init__(self, n):
+        # creo el arreglo con tamaño fijo
+        self.pila = [None] * n
+        self.cima = -1  # lo dejo en -1 para que el primero quede en 0
+        self.tamano = n
+
+    def pila_vacia(self):
+        # si la cima está en -1 significa que no hay nada
+        return self.cima == -1
+
+    def pila_llena(self):
+        # si la cima llega al último espacio, ya no cabe nada más
+        return self.cima == self.tamano - 1
+
+    def apilar(self, animal):
+        # agregar un animal a la pila
+        if self.pila_llena():
+            print("No se pueden agregar más animales, la pila está llena")
+        else:
+            self.cima += 1
+            self.pila[self.cima] = animal
+            print("Se agregó:", animal)
+
+    def desapilar(self):
+        # quitar el último animal que llegó
+        if self.pila_vacia():
+            print("No hay animales para atender")
+            return None
+        else:
+            animal = self.pila[self.cima]
+            self.pila[self.cima] = None  # limpio el espacio
+            self.cima -= 1
+            print("Se atendió:", animal)
+            return animal
+
+    def ver_cima(self):
+        # ver cuál animal está arriba
+        if self.pila_vacia():
+            print("La pila está vacía")
+        else:
+            print("El animal en la cima es:", self.pila[self.cima])
+
+    def mostrar(self):
+        # esto es más como para ver cómo va la pila
+        print("Pila actual:")
+        print(self.pila)
+
+
+# ---------------- ejecuciones ----------------
+
+# voy a crear una pila de máximo 5 animales
+pila = PilaAnimales(5)
+
+# agrego algunos animales
+pila.apilar("Perro")
+pila.apilar("Gato")
+pila.apilar("Conejo")
+
+# reviso cuál está arriba
+pila.ver_cima()
+
+# atiendo uno
+pila.desapilar()
+
+# muestro cómo quedó
+pila.mostrar()
+
+# pruebo metiendo más para ver si se llena
+pila.apilar("Loro")
+pila.apilar("Tortuga")
+pila.apilar("Hamster")  # este debería decir que ya está llena
